@@ -72,8 +72,13 @@ jobs:
 
           if [[ "$downloaded" == "true" ]]; then
             tar -xzf "$pack" -C public/fonts
-            echo "has_font_pack=true" >> "$GITHUB_OUTPUT"
-            echo "Calligraphy font pack installed."
+            if [[ -s public/fonts/subsets-v2/hczp/font.css && -s public/fonts/subsets-v3/sgc/font.css && -s public/fonts/subsets/zhuan/font.css ]]; then
+              echo "has_font_pack=true" >> "$GITHUB_OUTPUT"
+              echo "Calligraphy font pack installed and verified."
+            else
+              echo "Downloaded font pack structure was incomplete; continuing as Lite build."
+              echo "has_font_pack=false" >> "$GITHUB_OUTPUT"
+            fi
           else
             echo "has_font_pack=false" >> "$GITHUB_OUTPUT"
             echo "Users can import personal fonts in the app."

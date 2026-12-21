@@ -105,10 +105,10 @@ class MainActivity : AppCompatActivity() {
         private val contentResolver: ContentResolver,
         private val uriByToken: ConcurrentHashMap<String, Uri>
     ) : WebViewAssetLoader.PathHandler {
-        override fun handle(path: String): WebResourceResponse? {
+        override fun handle(path: String): WebResourceResponse {
             val token = path.substringBefore('?').substringAfterLast('/')
-            val uri = uriByToken.remove(token) ?: return null
-            val stream = try {
+            val uri = uriByToken[token] ?: return notFoundResponse()
+            val rawStream = try {
                 if (uri.scheme.equals("file", ignoreCase = true) && !uri.path.isNullOrBlank()) {
                     FileInputStream(File(uri.path!!))
                 } else {
@@ -116,7 +116,17 @@ class MainActivity : AppCompatActivity() {
                 }
             } catch (_: Exception) {
                 null
-            } ?: return null
+            } ?: return notFoundResponse()
+
+            val stream = object : java.io.FilterInputStream(rawStream) {
+                override fun close() {
+                    try {
+                        super.close()
+                    } finally {
+                        uriByToken.remove(token)
+                    }
+                }
+            }
 
             return WebResourceResponse(
                 "application/epub+zip",
@@ -127,6 +137,15 @@ class MainActivity : AppCompatActivity() {
                 stream
             )
         }
+
+        private fun notFoundResponse(): WebResourceResponse = WebResourceResponse(
+            "text/plain",
+            "utf-8",
+            404,
+            "Not Found",
+            mapOf("Access-Control-Allow-Origin" to ASSET_ORIGIN),
+            ByteArrayInputStream(ByteArray(0))
+        )
     }
 
     private lateinit var rootContainer: FrameLayout
@@ -194,10 +213,10 @@ class MainActivity : AppCompatActivity() {
         setupWebView()
         setupBackNavigation()
 
-        prepareExternalEpub(intent)?.let { pendingExternalEpubs.addLast(it) }
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState)
         } else {
+            prepareExternalEpub(intent)?.let { pendingExternalEpubs.addLast(it) }
             webView.loadUrl(LOCAL_ENTRY_URL)
         }
     }
@@ -338,7 +357,9 @@ class MainActivity : AppCompatActivity() {
                 request: WebResourceRequest
             ): Boolean {
                 val uri = request.url
-                if (uri.host.equals(ASSET_HOST, ignoreCase = true)) {
+                if (uri.scheme.equals("https", ignoreCase = true) &&
+                    uri.host.equals(ASSET_HOST, ignoreCase = true)
+                ) {
                     return false
                 }
 
@@ -402,9 +423,10 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 return try {
-                    fileChooserLauncher.launch(Intent.createChooser(intent, null))
+                    fileChooserLauncher.launch(intent)
                     true
                 } catch (_: Exception) {
+                    filePathCallback?.onReceiveValue(null)
                     filePathCallback = null
                     false
                 }
@@ -428,12 +450,14 @@ class MainActivity : AppCompatActivity() {
                     if (handled || targetUrl.isNullOrBlank() || targetUrl.startsWith("about:")) return
                     handled = true
                     val uri = Uri.parse(targetUrl)
-                    if (uri.host.equals(ASSET_HOST, ignoreCase = true)) {
+                    if (uri.scheme.equals("https", ignoreCase = true) &&
+                        uri.host.equals(ASSET_HOST, ignoreCase = true)
+                    ) {
                         webView.loadUrl(targetUrl)
                     } else {
                         openExternal(uri)
                     }
-                    popup.destroy()
+                    popup.post { popup.destroy() }
                 }
 
                 popup.webViewClient = object : WebViewClient() {
