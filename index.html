@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="草楷阅读" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png" />
+    <title>草楷对比阅读器</title>
+    <script>
+      // 在首帧前恢复上次主题，避免读取 IndexedDB 时明暗闪烁。
+      try {
+        const saved = localStorage.getItem('cr_theme')
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'sepia' || saved === 'jade' || saved === 'dark'
+            ? saved
+            : prefersDark
+              ? 'dark'
+              : 'light'
+      } catch {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
+    <style>
+      :root {
+        --boot-bg: #f5efe4;
+        --boot-ink: #8a7e6e;
+        --boot-accent: #9e3527;
+        --boot-accent-border: rgba(158, 53, 39, 0.28);
+        --boot-accent-soft: rgba(158, 53, 39, 0.10);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) {
+          --boot-bg: #14110f;
+          --boot-ink: #786e61;
+          --boot-accent: #d26e58;
+          --boot-accent-border: rgba(210, 110, 88, 0.36);
+          --boot-accent-soft: rgba(210, 110, 88, 0.14);
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme='dark'] { --boot-bg: #14110f; --boot-ink: #a99d8d; --boot-accent: #e38a73; --boot-accent-border: rgba(227,138,115,.36); --boot-accent-soft: rgba(227,138,115,.14); color-scheme: dark; }
+      :root[data-theme='sepia'] { --boot-bg: #ebe1cb; }
+      :root[data-theme='jade'] { --boot-bg: #e5ece4; }
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--boot-bg);
+      }
+      .boot {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        color: var(--boot-ink);
+        font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+        letter-spacing: 0.08em;
+      }
+      .boot-seal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.16rem 0.5rem;
+        border-radius: 5px;
+        border: 1px solid var(--boot-accent-border);
+        background: var(--boot-accent-soft);
+        color: var(--boot-accent);
+        font-size: 0.74rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .boot-text { font-size: 0.92rem; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot" role="status" aria-live="polite">
+        <span class="boot-seal">草楷</span>
+        <span class="boot-text">展卷中…</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

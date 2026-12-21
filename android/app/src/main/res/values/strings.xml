@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">草楷阅读</string>
+    <string name="exit_confirm">再按一次退出草楷阅读</string>
+    <string name="error_title">阅读器加载失败</string>
+    <string name="error_desc">内置阅读器资源暂时无法加载，请重试。</string>
+    <string name="action_retry">重新加载</string>
+</resources>

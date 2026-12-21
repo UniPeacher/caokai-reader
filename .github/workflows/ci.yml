@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify web and Android builds
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test reader gestures
+        run: npm run test:gestures
+
+      - name: Build web app and PWA
+        run: npm run build
+
+      - name: Build Android embedded frontend
+        run: npm run build:android
+
+      - name: Verify Android embedded frontend
+        run: test -s android/app/src/main/assets/www/index.html

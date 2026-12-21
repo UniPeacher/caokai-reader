@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- 草书感的一笔：流动波线（scale=0.62 适配 adaptive icon 安全区） -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M171.68,230.58 C202.68,184.08 236.78,252.28 273.98,211.98 S332.88,190.28 340.32,224.38"
+        android:strokeColor="#FFE2543C"
+        android:strokeLineCap="round"
+        android:strokeWidth="18.6" />
+    <!-- 楷书感的一笔：端正横线 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M176.64,296.92 L335.36,296.92"
+        android:strokeColor="#FFF2EAD9"
+        android:strokeLineCap="round"
+        android:strokeWidth="18.6" />
+    <!-- 落款印点 -->
+    <path
+        android:fillAlpha="0.9"
+        android:fillColor="#FFF2EAD9"
+        android:pathData="M311.18,264.68 a4.34,4.34 0 1,0 8.68,0 a4.34,4.34 0 1,0 -8.68,0 z" />
+</vector>

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "pre:shupu",
+    "slug": "shupu",
+    "file": "books/shupu.epub",
+    "title": "书谱",
+    "author": "〔唐〕孙过庭",
+    "spineCount": 6,
+    "byteSize": 10659,
+    "cover": "books/covers/shupu.svg",
+    "excerpt": "唐代孙过庭草书理论巨著，论四贤得失、草真之辨、五乖五合与学书三境。"
+  },
+  {
+    "id": "pre:guwen-selected",
+    "slug": "guwen-selected",
+    "file": "books/guwen-selected.epub",
+    "title": "古文名篇选",
+    "author": "〔先秦至宋〕诸家",
+    "spineCount": 8,
+    "byteSize": 14209,
+    "cover": "books/covers/guwen-selected.svg",
+    "excerpt": "收录兰亭集序、桃花源记、陋室铭、爱莲说、岳阳楼记、醉翁亭记、前赤壁赋、出师表八篇传世名文。"
+  },
+  {
+    "id": "pre:tangsong-ci",
+    "slug": "tangsong-ci",
+    "file": "books/tangsong-ci.epub",
+    "title": "唐宋诗词精粹",
+    "author": "〔唐宋〕诸家",
+    "spineCount": 6,
+    "byteSize": 12300,
+    "cover": "books/covers/tangsong-ci.svg",
+    "excerpt": "精选盛唐气象、山水田园、边塞豪情、中晚唐清音及北宋南宋代表诗词三十首，字形丰富，宜于日课对照。"
+  }
+]

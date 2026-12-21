@@ -1,0 +1,26 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+Thumbs.db
+
+# Android build output and embedded web assets
+android/app/src/main/assets/www/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+
+# Third-party calligraphy font binaries (keep the source tree lightweight)
+public/fonts/*.ttf
+public/fonts/*.otf
+public/fonts/*.woff
+public/fonts/*.woff2
+public/fonts/subsets/
+public/fonts/subsets-v2/
+public/fonts/subsets-v3/

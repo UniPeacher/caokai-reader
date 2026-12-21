@@ -1,0 +1,161 @@
+name: Build offline Android APK
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      include_fonts:
+        description: Include the optional bundled calligraphy font pack when available
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build release APK
+    runs-on: ubuntu-latest
+    env:
+      INCLUDE_FONTS: ${{ github.event_name != 'workflow_dispatch' || inputs.include_fonts }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate and verify bundled public-domain books
+        run: npm run books
+
+      - name: Fetch optional calligraphy font pack
+        id: fonts
+        env:
+          FONT_PACK_URL: ${{ vars.FONT_PACK_URL }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pack_dir="${RUNNER_TEMP}/fonts-pack"
+          mkdir -p "$pack_dir"
+          pack="$pack_dir/caokai-fonts-pack.tar.gz"
+          downloaded=false
+
+          if [[ "$INCLUDE_FONTS" == "false" ]]; then
+            echo "include_fonts is false; building the Lite offline APK."
+          elif [[ -n "$FONT_PACK_URL" ]]; then
+            echo "Downloading the font pack from the configured repository variable."
+            if curl --fail --location --silent --show-error "$FONT_PACK_URL" --output "$pack"; then
+              downloaded=true
+            else
+              echo "The configured font pack URL could not be downloaded; continuing without bundled fonts."
+            fi
+          else
+            echo "FONT_PACK_URL is not set; trying the assets-fonts-v1 release."
+            if gh release download assets-fonts-v1 \
+              --repo "$GITHUB_REPOSITORY" \
+              --pattern caokai-fonts-pack.tar.gz \
+              --dir "$pack_dir"; then
+              downloaded=true
+            else
+              echo "No downloadable font pack was found; continuing with the Lite offline APK."
+            fi
+          fi
+
+          if [[ "$downloaded" == "true" ]]; then
+            tar -xzf "$pack" -C public/fonts
+            echo "has_font_pack=true" >> "$GITHUB_OUTPUT"
+            echo "Calligraphy font pack installed."
+          else
+            echo "has_font_pack=false" >> "$GITHUB_OUTPUT"
+            echo "Users can import personal fonts in the app."
+          fi
+
+      - name: Build Android embedded offline frontend
+        run: npm run build:android
+
+      - name: Verify packaged web assets and books
+        run: |
+          set -euo pipefail
+          test -s android/app/src/main/assets/www/index.html
+          test -s public/books/catalog.json
+          du -sh android/app/src/main/assets/www
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          accept-android-sdk-licenses: true
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Configure optional release signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$KEYSTORE_BASE64" ]]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release-keystore.p12"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/release-keystore.p12" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "Using the configured release keystore."
+          else
+            echo "No release keystore configured; Gradle will use its debug signing key."
+          fi
+
+      - name: Assemble release APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Prepare APK artifacts
+        id: apk
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          source_apk="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$source_apk"
+          cp "$source_apk" out/caokai-reader-offline.apk
+
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            suffix=""
+            if [[ "${{ steps.fonts.outputs.has_font_pack }}" != "true" ]]; then
+              suffix="-lite"
+            fi
+            cp "$source_apk" "out/caokai-reader-${GITHUB_REF_NAME}-offline${suffix}.apk"
+          fi
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: caokai-reader-offline-apk
+          path: out/*.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: out/*.apk

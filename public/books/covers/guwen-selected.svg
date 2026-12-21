@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" role="img" aria-label="古文名篇选">
+  <defs>
+    <linearGradient id="bg-guwen-selected" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#edf2eb"/>
+      <stop offset="52%" stop-color="#dae5d8"/>
+      <stop offset="100%" stop-color="#c6d6c5"/>
+    </linearGradient>
+    <radialGradient id="glow-guwen-selected" cx="28%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="slip-guwen-selected" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8faf5"/>
+      <stop offset="100%" stop-color="#ecf1e7"/>
+    </linearGradient>
+    <filter id="paper-shadow-guwen-selected" x="-8%" y="-6%" width="118%" height="114%">
+      <feDropShadow dx="1.5" dy="2.5" stdDeviation="3" flood-color="#243528" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- 宣纸底色与柔和光晕 -->
+  <rect x="0" y="0" width="360" height="480" fill="url(#bg-guwen-selected)"/>
+  <rect x="0" y="0" width="360" height="480" fill="url(#glow-guwen-selected)"/>
+
+  <!-- 宣纸细微纤维纹理 -->
+  <g stroke="#5a7360" stroke-width="0.6" opacity="0.18">
+    <line x1="22" y1="74" x2="118" y2="73.2"/>
+    <line x1="186" y1="128" x2="312" y2="128.8"/>
+    <line x1="40" y1="214" x2="148" y2="213.4"/>
+    <line x1="194" y1="308" x2="306" y2="307.2"/>
+    <line x1="34" y1="388" x2="160" y2="388.8"/>
+    <line x1="120" y1="436" x2="294" y2="435.4"/>
+  </g>
+
+  <!-- 气韵纹饰 -->
+  
+    <!-- 竹青远峦 -->
+    <path d="M22 406 C92 344, 174 374, 246 318 C286 286, 314 294, 338 278 L338 458 L22 458 Z" fill="#3a5241" opacity="0.065"/>
+    <path d="M22 432 C98 392, 184 406, 266 364 C298 348, 322 350, 338 342 L338 458 L22 458 Z" fill="#2c4132" opacity="0.085"/>
+    <!-- 写意墨竹 -->
+    <g stroke="#2f4535" fill="#2f4535" opacity="0.11" stroke-linecap="round">
+      <path d="M286 410 Q278 320 290 220 Q296 154 282 90" fill="none" stroke-width="2.4"/>
+      <path d="M284 268 Q254 252 232 260" fill="none" stroke-width="1.2"/>
+      <path d="M289 196 Q258 176 238 184" fill="none" stroke-width="1.1"/>
+      <path d="M286 138 Q310 120 328 124" fill="none" stroke-width="1"/>
+      <path d="M234 259 C216 250 202 254 190 264 C206 266 220 266 234 259 Z"/>
+      <path d="M248 256 C234 238 218 232 204 234 C216 244 232 252 248 256 Z"/>
+      <path d="M240 183 C222 174 206 178 194 188 C210 190 226 190 240 183 Z"/>
+      <path d="M256 178 C242 158 228 150 214 152 C226 164 240 172 256 178 Z"/>
+      <path d="M312 126 C322 110 330 100 336 94 C332 108 324 118 312 126 Z"/>
+    </g>
+
+  <!-- 古籍双边书栏框 -->
+  <rect x="16" y="16" width="328" height="448" fill="none" stroke="#35493a" stroke-width="2.4" opacity="0.72"/>
+  <rect x="22" y="22" width="316" height="436" fill="none" stroke="#566f5c" stroke-width="0.9" opacity="0.58"/>
+
+  <!-- 四角回纹饰角 -->
+  <g fill="none" stroke="#35493a" stroke-width="1" opacity="0.45">
+    <path d="M22 36 H36 V22"/>
+    <path d="M324 22 V36 H338"/>
+    <path d="M22 444 H36 V458"/>
+    <path d="M324 458 V444 H338"/>
+  </g>
+
+  
+    <!-- 线装书右侧订线与书口 -->
+    <line x1="334" y1="16" x2="334" y2="464" stroke="#35493a" stroke-width="1" opacity="0.45"/>
+    <circle cx="334" cy="148" r="2.1" fill="#35493a" opacity="0.55"/>
+    <circle cx="334" cy="250" r="2.1" fill="#35493a" opacity="0.55"/>
+    <circle cx="334" cy="352" r="2.1" fill="#35493a" opacity="0.55"/>
+    <line x1="334" y1="46" x2="352" y2="46" stroke="#35493a" stroke-width="0.9" opacity="0.55"/>
+    <line x1="334" y1="148" x2="352" y2="148" stroke="#35493a" stroke-width="0.9" opacity="0.55"/>
+    <line x1="334" y1="250" x2="352" y2="250" stroke="#35493a" stroke-width="0.9" opacity="0.55"/>
+    <line x1="334" y1="352" x2="352" y2="352" stroke="#35493a" stroke-width="0.9" opacity="0.55"/>
+    <line x1="334" y1="434" x2="352" y2="434" stroke="#35493a" stroke-width="0.9" opacity="0.55"/>
+  
+
+  <!-- 竖排题签框 -->
+  <g filter="url(#paper-shadow-guwen-selected)">
+    <rect x="50" y="48" width="78" height="276" rx="1.5" fill="url(#slip-guwen-selected)" stroke="#435b49" stroke-width="1.4"/>
+    <rect x="54.5" y="52.5" width="69" height="267" fill="none" stroke="#435b49" stroke-width="0.65" opacity="0.6"/>
+  </g>
+
+  <!-- 题签竖排书名 -->
+  <text x="89" y="94" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="36" font-weight="600" fill="#1d2820">古</text>
+    <text x="89" y="140" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="36" font-weight="600" fill="#1d2820">文</text>
+    <text x="89" y="186" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="36" font-weight="600" fill="#1d2820">名</text>
+    <text x="89" y="232" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="36" font-weight="600" fill="#1d2820">篇</text>
+    <text x="89" y="278" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="36" font-weight="600" fill="#1d2820">选</text>
+
+  <!-- 题签右侧竖排朝代与作者 -->
+  <text x="150" y="66" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="13.5" font-weight="400" fill="#495d4e" opacity="0.9">先</text>
+    <text x="150" y="84.5" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="13.5" font-weight="400" fill="#495d4e" opacity="0.9">秦</text>
+    <text x="150" y="103" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="13.5" font-weight="400" fill="#495d4e" opacity="0.9">至</text>
+    <text x="150" y="121.5" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="13.5" font-weight="400" fill="#495d4e" opacity="0.9">宋</text>
+    <text x="150" y="140" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="13.5" font-weight="400" fill="#495d4e" opacity="0.9">诸</text>
+    <text x="150" y="158.5" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="13.5" font-weight="400" fill="#495d4e" opacity="0.9">家</text>
+
+  <!-- 左下角典籍小字副题 -->
+  <line x1="50" y1="422" x2="178" y2="422" stroke="#566f5c" stroke-width="0.8" opacity="0.48"/>
+  <text x="50" y="440" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="11.5" letter-spacing="2.2" fill="#495d4e" opacity="0.88">八篇传世名文 · 全本典藏</text>
+
+  <!-- 篆意小印 -->
+  
+    <g transform="translate(136, 342)">
+      <rect x="0" y="0" width="32" height="32" rx="3" fill="none" stroke="#a33c32" stroke-width="2.2" opacity="0.88"/>
+      <rect x="3" y="3" width="26" height="26" rx="1.5" fill="none" stroke="#a33c32" stroke-width="0.6" opacity="0.42"/>
+      <text x="16" y="11" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="11.5" font-weight="700" fill="#a33c32" opacity="0.92">典</text>
+      <text x="16" y="22" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="11.5" font-weight="700" fill="#a33c32" opacity="0.92">藏</text>
+    </g>
+
+  <!-- 右下角藏书章 -->
+  
+    <g transform="translate(274, 406)">
+      <rect x="0" y="0" width="32" height="32" rx="3" fill="#a33c32" opacity="0.92"/>
+      <rect x="2.2" y="2.2" width="27.6" height="27.6" rx="1.8" fill="none" stroke="#f7f3eb" stroke-width="0.7" opacity="0.45"/>
+      <text x="16" y="10.8" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="11.5" font-weight="600" fill="#f7f3eb">草</text>
+      <text x="16" y="22" text-anchor="middle" dominant-baseline="central" font-family='"Songti SC", "Noto Serif SC", "SimSun", serif' font-size="11.5" font-weight="600" fill="#f7f3eb">楷</text>
+    </g>
+</svg>
