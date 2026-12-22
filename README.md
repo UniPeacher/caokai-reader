@@ -13,6 +13,13 @@
 
 ## 开箱即用 · 立即体验
 
+### 在线体验（Web / iOS Safari / 电脑浏览器）
+
+直接访问在线静态版：[https://unipeacher.github.io/caokai-reader/](https://unipeacher.github.io/caokai-reader/)
+
+- **纯静态本地运行**：所有导入的 EPUB、阅读进度与生字本均保存在当前浏览器本机，不上传任何数据。
+- **iOS / 移动端可安装为 PWA**：使用 Safari 或 Chrome 打开后点击「添加到主屏幕」，即可离线使用。
+
 ### Android 离线 APK
 
 前往 [GitHub Releases 下载最新 APK](https://github.com/UniPeacher/caokai-reader/releases/latest)。

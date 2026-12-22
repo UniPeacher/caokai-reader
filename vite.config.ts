@@ -46,7 +46,7 @@ export default defineConfig(({ mode }) => {
       format: 'es',
     },
     build: {
-      emptyOutDir: android,
+      emptyOutDir: true,
       outDir: process.env.READER_OUT_DIR || (android ? 'android/app/src/main/assets/www' : 'dist'),
       target: 'es2020',
     },
